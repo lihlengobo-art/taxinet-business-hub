@@ -10,6 +10,10 @@ export function getAccessCode(): string {
 }
 
 export async function hasSiteAccess(): Promise<boolean> {
+  if (process.env.NODE_ENV === 'development' || process.env.VERCEL_ENV === 'preview') {
+    return true
+  }
+
   const store = await cookies()
   return store.get(ACCESS_COOKIE)?.value === getAccessCode()
 }
