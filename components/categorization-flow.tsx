@@ -15,6 +15,7 @@ import {
 import { cn } from '@/lib/utils'
 import { ArrowLeft, ArrowRight, Loader2, MapPin, Wifi } from 'lucide-react'
 import { useRouter } from 'next/navigation'
+import Link from 'next/link'
 import { useEffect, useState } from 'react'
 
 function getSessionId() {
@@ -76,7 +77,12 @@ export function CategorizationFlow() {
         </span>
       </header>
 
-      <div className="mt-10 flex flex-1 flex-col">
+      <nav aria-label="Taxinet destinations" className="mt-6 flex flex-wrap gap-2 rounded-2xl border bg-background p-2">
+        <span aria-current="page" className="rounded-xl bg-primary px-4 py-2.5 text-sm font-semibold text-primary-foreground">Community Space</span>
+        <Link href="/digital-empowerment" className="rounded-xl px-4 py-2.5 text-sm font-semibold text-primary hover:bg-secondary">Digital Empowerment <ArrowRight className="ml-1 inline size-4" aria-hidden="true" /></Link>
+      </nav>
+
+      <div className="mt-8 flex flex-1 flex-col">
         <div className="flex items-center gap-2 text-sm font-medium text-primary">
           <Wifi className="h-4 w-4" aria-hidden="true" />
           Wi-Fi access active

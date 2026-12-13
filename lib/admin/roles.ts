@@ -23,7 +23,7 @@ export const ADMIN_ROLES: { value: AdminRole; label: string; description: string
   },
 ]
 
-export type AdminSection = 'overview' | 'analytics' | 'partners' | 'finance' | 'users'
+export type AdminSection = 'overview' | 'analytics' | 'partners' | 'finance' | 'users' | 'digital_courses'
 
 // Which roles may access each admin section.
 const SECTION_ACCESS: Record<AdminSection, AdminRole[]> = {
@@ -32,6 +32,7 @@ const SECTION_ACCESS: Record<AdminSection, AdminRole[]> = {
   partners: ['super_admin', 'marketing'],
   finance: ['super_admin', 'finance'],
   users: ['super_admin'],
+  digital_courses: ['super_admin', 'marketing', 'operations'],
 }
 
 export function canAccess(role: string | undefined, section: AdminSection): boolean {

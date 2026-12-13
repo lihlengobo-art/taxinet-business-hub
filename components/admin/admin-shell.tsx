@@ -7,14 +7,17 @@ import { loadDashboard, type DashboardData } from '@/app/actions/admin-dashboard
 import type { DateRange } from '@/app/actions/admin-analytics'
 import type { AdminUser } from '@/lib/admin/auth'
 import {
+  canAccess,
   roleLabel,
   visibleSections,
   type AdminSection,
 } from '@/lib/admin/roles'
 import { cn } from '@/lib/utils'
+import Link from 'next/link'
 import {
   BarChart3,
   Handshake,
+  GraduationCap,
   LayoutDashboard,
   LogOut,
   Users,
@@ -37,6 +40,7 @@ const SECTION_META: Record<
   partners: { label: 'Partners', icon: Handshake },
   finance: { label: 'Finance', icon: Wallet },
   users: { label: 'Users', icon: Users },
+  digital_courses: { label: 'Digital courses', icon: GraduationCap },
 }
 
 type AdminUserRow = {
@@ -102,6 +106,16 @@ export function AdminShell({
             </div>
           </div>
           <div className="flex items-center gap-2">
+            {canAccess(user.role, 'analytics') && (
+              <Link href="/admin/digital-impact" className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-secondary">
+                Digital impact
+              </Link>
+            )}
+            {canAccess(user.role, 'digital_courses') && (
+              <Link href="/admin/digital-courses" className="rounded-lg px-3 py-2 text-sm font-medium text-primary hover:bg-secondary">
+                Manage courses
+              </Link>
+            )}
             <div className="hidden text-right sm:block">
               <p className="text-sm font-medium leading-none">{user.name}</p>
               <p className="text-xs text-muted-foreground">{roleLabel(user.role)}</p>
