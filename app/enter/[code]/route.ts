@@ -44,7 +44,9 @@ export async function GET(
     // Never block site access if the connection log fails.
   }
 
-  const response = NextResponse.redirect(new URL('/', request.url))
+  const destination = request.nextUrl.searchParams.get('destination')
+  const redirectPath = destination === 'digital-empowerment' ? '/digital-empowerment' : '/'
+  const response = NextResponse.redirect(new URL(redirectPath, request.url))
   response.cookies.set(ACCESS_COOKIE, getAccessCode(), {
     httpOnly: true,
     sameSite: 'lax',
