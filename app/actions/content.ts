@@ -177,6 +177,38 @@ export async function trackEvent(input: {
   }
 }
 
+export async function trackDigitalEvent(input: {
+  eventType: 'digital_visit' | 'course_click'
+  target?: string
+}) {
+  if (!['digital_visit', 'course_click'].includes(input.eventType)) {
+    return
+  }
+  const allowedTargets = new Set([
+    'ai-fundamentals', 'ibm-learning-catalog-ai', 'work-smarter-ai',
+    'copilot-productivity', 'data-analytics', 'ibm-learning-catalog-data',
+    'skillsforall', 'skillsforall-cyber', 'chieta-cyber', 'life-global-business',
+    'hubspot-digital-marketing', 'google-skillshop', 'ibm-reskill',
+    'microsoft-reskill', 'life-global-reskill', 'nemisa', 'chieta-centres',
+    'nsg-digital',
+  ])
+  const target = input.target?.slice(0, 120)
+  if (input.eventType === 'course_click' && (!target || !allowedTargets.has(target))) {
+    return
+  }
+
+  try {
+    await db.insert(engagementEvents).values({
+      sessionId: 'anonymous-digital-directory',
+      userType: 'digital_empowerment',
+      eventType: input.eventType,
+      target: input.eventType === 'course_click' ? target : 'digital-empowerment',
+    })
+  } catch {
+    // Directory analytics are best-effort and do not block learning access.
+  }
+}
+
 export async function recordAdImpressions(adIds: number[]) {
   if (adIds.length === 0) return
   await db

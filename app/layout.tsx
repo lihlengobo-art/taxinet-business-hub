@@ -11,9 +11,9 @@ const geistMono = Geist_Mono({
 })
 
 export const metadata: Metadata = {
-  title: 'Taxinet Connect — Smart Rank Wi-Fi',
+  title: 'Taxinet Connect — Community & Digital Empowerment',
   description:
-    'Community Wi-Fi access at the taxi rank with services, opportunities and updates tailored to passengers, drivers, vendors and rank marshals.',
+    'Inclusive digital infrastructure connecting taxi-rank communities with affordable connectivity, services, AI and digital skills, and economic opportunities.',
   applicationName: 'Taxinet Connect',
 }
 
